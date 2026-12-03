@@ -1,59 +1,370 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Smart Delivery Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A web-based delivery management application built with **Laravel 12**,
+**PHP**, and **MySQL**. It helps administrators manage customer orders
+and delivery partners, assign deliveries, monitor delivery progress, and
+track partner earnings.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Admin
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+-   Admin dashboard with order and delivery statistics
+-   Create, view, search, and paginate customer orders
+-   Assign delivery partners manually
+-   Automatically assign an available partner based on location distance
+-   View order statuses and delivery information
+-   Dashboard charts using Chart.js
+-   Map view using Leaflet.js and OpenStreetMap
+-   View order invoices (if enabled in the current project version)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Delivery Partner
 
-## Learning Laravel
+-   Separate delivery partner dashboard
+-   Manage partner profile and vehicle details
+-   View assigned orders
+-   Update order status (picked up / delivered)
+-   View delivery earnings
+-   Update location through the location API
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Authentication and API
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+-   Login and registration using Laravel Breeze
+-   Role-based access for Admin and Delivery Partner
+-   REST API authentication using Laravel Sanctum
+-   Protected API endpoints for authenticated users
 
-## Laravel Sponsors
+## Technology Stack
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+-   **Backend:** PHP, Laravel 12
+-   **Frontend:** Blade, HTML, CSS, Tailwind CSS, JavaScript
+-   **Database:** MySQL
+-   **Authentication:** Laravel Breeze, Laravel Sanctum
+-   **Charts:** Chart.js
+-   **Maps:** Leaflet.js, OpenStreetMap
+-   **Development environment:** Laragon (Windows) or any compatible
+    PHP/MySQL environment
 
-### Premium Partners
+## Requirements
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Install the following before setting up the project:
 
-## Contributing
+-   PHP **8.2 or newer**
+-   Composer
+-   Node.js and npm
+-   MySQL
+-   Git (recommended)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+For Windows, Laragon is a convenient option because it includes PHP and
+MySQL. Make sure the PHP version selected in Laragon is compatible with
+Laravel 12.
 
-## Code of Conduct
+Check your installed versions:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+``` bash
+php -v
+composer -V
+node -v
+npm -v
+```
 
-## Security Vulnerabilities
+## Installation and Setup
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 1. Clone the repository
 
-## License
+``` bash
+git clone YOUR_REPOSITORY_URL
+cd YOUR_PROJECT_FOLDER
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Replace `YOUR_REPOSITORY_URL` with the GitHub repository URL and
+`YOUR_PROJECT_FOLDER` with the cloned folder name.
+
+If you already have the project files, open a terminal in the project
+root instead.
+
+### 2. Install PHP dependencies
+
+``` bash
+composer install
+```
+
+### 3. Install frontend dependencies
+
+``` bash
+npm install
+```
+
+### 4. Create the environment file
+
+Copy `.env.example` and create a local `.env` file.
+
+On Windows Command Prompt:
+
+``` cmd
+copy .env.example .env
+```
+
+On macOS/Linux:
+
+``` bash
+cp .env.example .env
+```
+
+### 5. Generate the application key
+
+``` bash
+php artisan key:generate
+```
+
+### 6. Create a MySQL database
+
+Start MySQL using Laragon or your preferred MySQL server. Create an
+empty database, for example:
+
+``` sql
+CREATE DATABASE smart_delivery;
+```
+
+### 7. Configure database settings
+
+Open the `.env` file and update the database settings to match your
+local MySQL configuration:
+
+``` env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=smart_delivery
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+If your MySQL username or password is different, replace the example
+values.
+
+### 8. Run database migrations
+
+``` bash
+php artisan migrate
+```
+
+This creates the database tables defined by the project's migrations.
+
+If the repository includes seeders and you have confirmed they are
+suitable for your local database, you can also run:
+
+``` bash
+php artisan db:seed
+```
+
+Do not run seeders if you have not checked what data they insert. If no
+seeders are included, skip this step.
+
+### 9. Create the storage link
+
+``` bash
+php artisan storage:link
+```
+
+This is needed if the application stores publicly accessible uploaded
+files.
+
+### 10. Build frontend assets
+
+For a production-style local build:
+
+``` bash
+npm run build
+```
+
+During development, you can instead run the Vite development server:
+
+``` bash
+npm run dev
+```
+
+Keep this terminal running while using the application if you use
+`npm run dev`.
+
+### 11. Start the Laravel server
+
+Open another terminal in the project root and run:
+
+``` bash
+php artisan serve
+```
+
+Open the local URL shown in the terminal, usually:
+
+``` text
+http://127.0.0.1:8000
+```
+
+Make sure MySQL is running before opening the application.
+
+## First Login and Roles
+
+1.  Open the application in your browser.
+2.  Register an account or use an account provided by the project owner.
+3.  The application uses role-based access for Admin and Delivery
+    Partner accounts.
+4.  The role value stored for a user must match the role names checked
+    by the application's middleware and routes.
+
+**Important:** This repository may not create demo users automatically.
+Check the user migrations, role middleware, and any included seeders to
+confirm how roles are stored and how to create an admin or delivery
+partner account. Do not assume a default email or password unless the
+project owner has documented one.
+
+## API Overview
+
+The project includes API authentication with Laravel Sanctum. The routes
+currently implemented include:
+
+  -----------------------------------------------------------------------
+  Method                  Endpoint                Purpose
+  ----------------------- ----------------------- -----------------------
+  POST                    `/api/login`            Authenticate and obtain
+                                                  an API token
+
+  GET                     `/api/user`             Get the authenticated
+                                                  user
+
+  GET                     `/api/orders`           Get orders
+                                                  (authentication
+                                                  required)
+
+  GET                     `/api/orders/{id}`      Get a specific order
+                                                  (authentication
+                                                  required)
+  -----------------------------------------------------------------------
+
+The project also includes a delivery-partner location update API. Check
+`routes/api.php` and the relevant API controller for its exact endpoint
+and request fields.
+
+For protected endpoints, send the token returned by the login API as a
+Bearer token:
+
+``` text
+Authorization: Bearer YOUR_API_TOKEN
+Accept: application/json
+```
+
+You can test the endpoints using Thunder Client, Postman, or another API
+client.
+
+## Useful Artisan Commands
+
+``` bash
+# List available routes
+php artisan route:list
+
+# Clear application caches
+php artisan optimize:clear
+
+# Run new migrations
+php artisan migrate
+
+# Check Laravel version
+php artisan --version
+```
+
+## Common Setup Problems
+
+### Composer reports a PHP version or extension error
+
+-   Confirm that the terminal is using PHP 8.2 or newer.
+-   Check that required PHP extensions are enabled in your PHP
+    configuration.
+-   In Laragon, confirm the selected PHP version and restart the
+    terminal.
+
+### Database connection error
+
+-   Make sure MySQL is running.
+-   Confirm the database exists.
+-   Recheck `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` in `.env`.
+
+### `APP_KEY` is missing
+
+Run:
+
+``` bash
+php artisan key:generate
+```
+
+### Vite manifest or frontend asset error
+
+Run:
+
+``` bash
+npm install
+npm run build
+```
+
+Or, during development, run `npm run dev` and keep it running.
+
+### Route or configuration changes are not appearing
+
+Run:
+
+``` bash
+php artisan optimize:clear
+```
+
+## Project Structure
+
+Some important Laravel folders:
+
+``` text
+app/
+  Http/Controllers/    Application controllers
+  Http/Middleware/     Role and other middleware
+  Models/              Eloquent models
+
+bootstrap/
+  app.php              Laravel application and middleware configuration
+
+database/
+  migrations/          Database table definitions
+  seeders/             Optional initial/demo data
+
+resources/
+  views/               Blade templates
+  css/                 Frontend styles
+  js/                  Frontend JavaScript
+
+routes/
+  web.php              Web routes
+  api.php              API routes
+
+public/                Public assets and entry point
+```
+
+## Security Notes
+
+-   Never commit your real `.env` file.
+-   Do not publish database passwords, API tokens, or other secrets.
+-   Keep `.env.example` updated with placeholder values only.
+-   Use strong passwords for real accounts.
+-   For a public deployment, configure the production environment,
+    HTTPS, database credentials, and application debugging settings
+    appropriately.
+
+## Notes for Contributors
+
+-   Make changes on a separate Git branch when possible.
+-   Run the application locally and test the affected features before
+    submitting changes.
+-   Review migrations and seeders before running them against any
+    database containing important data.
+
+## Author
+
+Developed as a Laravel learning project to practise MVC architecture,
+authentication, role-based access, database relationships, order
+management, delivery-partner workflows, REST APIs, and dashboard
+integrations.
